@@ -6,11 +6,12 @@
   <title>Discovery Vitality &amp; Health Analysis | Gugulethu Dladla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <canvas id="bgCodeCanvas" aria-hidden="true"></canvas>
   <div class="ambient-glow"></div>
 
   <header class="navbar">
@@ -85,8 +86,8 @@
     m.region,
     m.plan_type,
     CASE 
-        WHEN v.vitality_points >= 30000 THEN 'High Engagement'
-        WHEN v.vitality_points >= 15000 THEN 'Moderate Engagement'
+        WHEN v.vitality_points &gt;= 30000 THEN 'High Engagement'
+        WHEN v.vitality_points &gt;= 15000 THEN 'Moderate Engagement'
         ELSE 'Low Engagement'
     END AS engagement_tier,
     COUNT(DISTINCT m.member_id) AS total_members,
@@ -101,18 +102,56 @@ ORDER BY m.region, total_claimed DESC;</pre>
       </div>
     </section>
 
-    <!--I will update this in the next sprint
-
+    <!-- Power BI Dashboards & Analytical Summary Section -->
     <section class="case-block">
-      <h2><i class="fas fa-chart-pie"></i> Power BI Executive &amp; Claims Dashboards</h2>
-      <p>Interactive Power BI reporting suite visualizing member demographics, payout efficiency, and Vitality engagement trends.</p>
-      <div class="visual-showcase">
-        <img src="../assets/images/discovery-dashboard.png" alt="Discovery Vitality Power BI Dashboard" />
-        <p class="visual-caption">Save your Power BI dashboard screenshot as <code>assets/images/discovery-dashboard.png</code> to display it here.</p>
+      <h2><i class="fas fa-chart-pie"></i> Power BI Dashboards &amp; Analytical Findings</h2>
+      <p>Interactive Power BI reporting suite sliceable by Diagnosis Code (D001–D005), Plan Type (Classic, Essential, KeyCare), Gender, and Region. Click any dashboard to inspect full screen.</p>
+
+      <div class="dashboard-gallery">
+        <!-- Dashboard 1 -->
+        <article class="dashboard-card">
+          <div class="dashboard-summary">
+            <div class="kpi-strip">
+              <div class="kpi-chip"><strong>11M</strong><span>Total Steps</span></div>
+              <div class="kpi-chip"><strong>1,950</strong><span>Gym Visits</span></div>
+              <div class="kpi-chip"><strong>100K</strong><span>Peak Steps</span></div>
+              <div class="kpi-chip"><strong>1,481</strong><span>Top-10 Points</span></div>
+            </div>
+            <h3>1. Engagement &amp; Physical Activity Dashboard</h3>
+            <ul class="detail-list">
+              <li><strong>Activity Volume &amp; Gender Parity:</strong> Members logged <strong>11M cumulative steps</strong> (peaking at 100K per record) and <strong>1,950 total gym visits</strong> (max 4 visits per cycle), with male and female members showing nearly identical gym attendance and step frequency.</li>
+              <li><strong>Regional Engagement Leaders:</strong> Treemap decomposition highlights the <strong>Western Cape</strong> and <strong>KwaZulu-Natal (KZN)</strong> as the highest contributors to step volume, followed by Eastern Cape and Gauteng.</li>
+              <li><strong>Seasonality &amp; Retention Signals:</strong> Monthly trend tracking reveals a strong <strong>January New-Year surge</strong> (~300 gym visits) before stabilizing between 120–190 monthly visits—pinpointing an opportunity for mid-year re-engagement campaigns.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dashboard 2 -->
+        <article class="dashboard-card">
+          <div class="dashboard-summary">
+            <div class="kpi-strip">
+              <div class="kpi-chip"><strong>193</strong><span>Total Members</span></div>
+              <div class="kpi-chip"><strong>46.04</strong><span>Average Age</span></div>
+              <div class="kpi-chip"><strong>18 – 74</strong><span>Age Range</span></div>
+              <div class="kpi-chip"><strong>56.4%</strong><span>Male Gym Share</span></div>
+            </div>
+            <h3>2. Member Demographic &amp; Risk Segmentation Dashboard</h3>
+            <ul class="detail-list">
+              <li><strong>Age &amp; Chronic Risk Concentration:</strong> Tracks <strong>193 members</strong> aged <strong>18 to 74</strong> with a mean age of <strong>46.04 years</strong>. The <strong>45–59</strong> and <strong>60+</strong> brackets form the largest membership cohorts, directly guiding chronic-care risk weighting.</li>
+              <li><strong>Gender &amp; Utilization Split:</strong> Membership is distributed across <strong>54.92% Male (106)</strong>, <strong>41.97% Female (81)</strong>, and <strong>3.11% Unknown (6)</strong>, closely aligning with total gym visit share (56.42% Male vs. 40.91% Female).</li>
+              <li><strong>Data Hygiene Discovery:</strong> Regional treemap and gender slicers surfaced unmapped <code>Unknown</code> records alongside Eastern Cape, KZN, Western Cape, and Gauteng—validating upstream Python cleaning rules prior to actuarial modeling.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
-    -->
   </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded Preview" />
+  </div>
 
   <footer class="footer">
     <span>&copy; 2026 Gugulethu Dladla</span>
