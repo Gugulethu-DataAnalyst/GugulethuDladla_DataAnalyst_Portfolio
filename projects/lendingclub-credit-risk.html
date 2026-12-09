@@ -6,11 +6,12 @@
   <title>LendingClub Credit Risk Analytics Engine | Gugulethu Dladla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <canvas id="bgCodeCanvas" aria-hidden="true"></canvas>
   <div class="ambient-glow"></div>
 
   <header class="navbar">
@@ -30,7 +31,7 @@
     <section class="case-header">
       <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Projects</a>
       <div class="case-meta">
-        <span class="tag-badge badge-active">Currently Working On • February 2026</span>
+        <span class="tag-badge badge-active">Currently Working On • Active Sprint</span>
       </div>
       <h1>LendingClub Credit Risk Analytics Engine</h1>
       <p class="case-lead">
@@ -57,7 +58,7 @@
       <div class="detail-card">
         <h2><i class="fas fa-trophy"></i> Key Outcomes &amp; Progress</h2>
         <ul class="detail-list">
-          <li>Processed and standardized 1,348,099 resolved loan records, establishing a baseline portfolio default rate of 19.98%.</li>
+          <li>Processed and standardized <strong>1,348,099 resolved loan records</strong>, establishing a baseline portfolio default rate of <strong>19.98%</strong>.</li>
           <li>Resolved missingness and type inconsistencies across key financial predictors (<code>dti</code>, <code>revol_util</code>, <code>delinq_2yrs</code>, <code>pub_rec</code>, <code>emp_length</code>).</li>
           <li>Implemented reproducible JupyterLab workflows and Git version control for modular feature engineering and model scoring.</li>
         </ul>
@@ -70,6 +71,34 @@
           <span class="skill-pill">JupyterLab</span>
           <span class="skill-pill">Matplotlib &amp; Seaborn</span>
           <span class="skill-pill">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Sprint Roadmap -->
+    <section class="case-block">
+      <h2><i class="fas fa-tasks"></i> Engineering Roadmap &amp; Sprint Status</h2>
+      <p>Current pipeline milestones across data ingestion, statistical binning, and risk scorecard calibration.</p>
+      <div class="roadmap-grid">
+        <div class="roadmap-step done">
+          <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
+          <h4>Phase 1: Ingestion &amp; Schema Pruning</h4>
+          <p>Filtered 2.26M+ raw records down to 1,348,099 resolved outcomes and eliminated post-origination data leakage columns.</p>
+        </div>
+        <div class="roadmap-step done">
+          <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
+          <h4>Phase 2: EDA &amp; Imputation</h4>
+          <p>Established 19.98% default baseline and standardized bureau indicators (<code>dti</code>, <code>revol_util</code>, <code>emp_length</code>).</p>
+        </div>
+        <div class="roadmap-step active">
+          <span class="step-status"><i class="fas fa-spinner fa-spin"></i> In Progress</span>
+          <h4>Phase 3: WoE Binning &amp; IV Selection</h4>
+          <p>Applying OptBinning monotonicity constraints and Information Value (IV &gt; 0.10) filtering for scorecard interpretability.</p>
+        </div>
+        <div class="roadmap-step upcoming">
+          <span class="step-status"><i class="far fa-clock"></i> Next Sprint</span>
+          <h4>Phase 4: PD Model &amp; Dashboarding</h4>
+          <p>Logistic Regression / LightGBM calibration, ROC-AUC &amp; KS validation, and Power BI risk grade reporting.</p>
         </div>
       </div>
     </section>
@@ -102,18 +131,6 @@ default_rate = df_resolved['default_flag'].mean() * 100
 print(f"Resolved Records: {len(df_resolved):,} | Portfolio Default Rate: {default_rate:.2f}%")</pre>
       </div>
     </section>
-
-    <!--I will update this in the next sprint 
-
-    <section class="case-block">
-      <h2><i class="fas fa-chart-bar"></i> Visual Analytics &amp; Dashboard Graphs</h2>
-      <p>Portfolio default distribution, loan grade risk curves, and Power BI / analytical visualizations.</p>
-      <div class="visual-showcase">
-        <img src="../assets/images/lendingclub-dashboard.png" alt="LendingClub Credit Risk Analytics Dashboard" />
-        <p class="visual-caption">Save your Power BI or analytical chart export as <code>assets/images/lendingclub-dashboard.png</code> to display it here.</p>
-      </div>
-    </section>
-    -->
   </main>
 
   <footer class="footer">
