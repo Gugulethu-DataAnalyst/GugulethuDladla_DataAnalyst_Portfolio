@@ -6,11 +6,12 @@
   <title>HealthFirst Pharmacy Inventory System | Gugulethu Dladla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <canvas id="bgCodeCanvas" aria-hidden="true"></canvas>
   <div class="ambient-glow"></div>
 
   <header class="navbar">
@@ -99,18 +100,56 @@ UPDATE medicines SET stock_quantity = stock_quantity - ? WHERE medicine_id = ? A
       </div>
     </section>
 
-    <!--I will update this in the next sprint
+    <!-- Application Interface Showcase -->
     <section class="case-block">
-      <h2><i class="fas fa-desktop"></i> Application Interface &amp; Reporting Views</h2>
-      <p>Administrator inventory dashboard, POS checkout screen, and MySQL relational schema views.</p>
-      <div class="visual-showcase">
-        <img src="../assets/images/pims-screenshot.png" alt="HealthFirst Pharmacy Inventory System Screenshot" />
-        <p class="visual-caption">Save your Java Swing UI or database diagram screenshot as <code>assets/images/pims-screenshot.png</code> to display it here.</p>
+      <h2><i class="fas fa-desktop"></i> Application Interface &amp; Role Workflows</h2>
+      <p>Live Java Swing desktop views demonstrating authenticated login routing, cashier POS billing history, and administrator supplier management. Click any screen to expand.</p>
+
+      <div class="visual-grid-3">
+        <!-- Screen 1: Login Success -->
+        <article class="dashboard-card">
+          <div class="dashboard-img-wrap" data-lightbox>
+            <img src="../assets/images/pims-login.png" alt="HealthFirst Pharmacy Role-Based Login Screen" />
+            <span class="zoom-hint"><i class="fas fa-expand"></i> Expand</span>
+          </div>
+          <div class="dashboard-summary">
+            <h3>1. Authenticated Role Routing</h3>
+            <p class="card-subtext">Validates credentials against MySQL user records and dynamically dispatches operators into either the Administrator or Cashier workspace.</p>
+          </div>
+        </article>
+
+        <!-- Screen 2: Cashier Billing Dashboard -->
+        <article class="dashboard-card">
+          <div class="dashboard-img-wrap" data-lightbox>
+            <img src="../assets/images/pims-billing.png" alt="HealthFirst Pharmacy Cashier Billing History Dashboard" />
+            <span class="zoom-hint"><i class="fas fa-expand"></i> Expand</span>
+          </div>
+          <div class="dashboard-summary">
+            <h3>2. Cashier POS &amp; Billing History</h3>
+            <p class="card-subtext">Tabbed cashier workspace integrating Point-of-Sale checkout, live stock checks, and timestamped transaction auditing (e.g., Sale #2 — R7,375.00).</p>
+          </div>
+        </article>
+
+        <!-- Screen 3: Admin Manage Suppliers -->
+        <article class="dashboard-card">
+          <div class="dashboard-img-wrap" data-lightbox>
+            <img src="../assets/images/pims-suppliers.png" alt="HealthFirst Pharmacy Administrator Manage Suppliers Screen" />
+            <span class="zoom-hint"><i class="fas fa-expand"></i> Expand</span>
+          </div>
+          <div class="dashboard-summary">
+            <h3>3. Admin Supplier CRUD Control</h3>
+            <p class="card-subtext">Full Add, Update, Delete, and Clear operations linked to MySQL foreign keys across pharmaceutical vendors (Medicare+, ZAA Pharmaceuticals, SDA Pharma).</p>
+          </div>
+        </article>
       </div>
     </section>
--->
-    
   </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+    <img id="lightboxImg" src="" alt="Expanded Preview" />
+  </div>
 
   <footer class="footer">
     <span>&copy; 2026 Gugulethu Dladla</span>
