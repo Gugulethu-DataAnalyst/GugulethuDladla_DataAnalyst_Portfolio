@@ -6,11 +6,13 @@
   <title>Gugulethu Dladla | Data Analytics &amp; Software Development</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Dimmed Interactive Floating Code Background -->
+  <canvas id="bgCodeCanvas" aria-hidden="true"></canvas>
   <div class="ambient-glow"></div>
 
   <!-- Navigation -->
@@ -32,6 +34,10 @@
     <!-- Hero Section -->
     <section class="hero" id="about">
       <div class="hero-content">
+        <div class="eyebrow-pill">
+          <i class="fas fa-terminal"></i>
+          <span id="typewriterRole">Data Analytics &amp; BI Reporting</span>
+        </div>
         <h1>Hi, I'm <span class="accent-text">Gugulethu.</span><br />I build data &amp; software solutions.</h1>
         <p class="hero-subtitle">
           Final-year BSc Information Technology student at Richfield Graduate Institute of Technology, specializing in data analytics, database management, and full-stack software development.
@@ -62,10 +68,16 @@
             <div class="status-badge">
               <span class="pulse-dot"></span> Open to Graduate &amp; Analyst Roles
             </div>
-            <div class="code-snippet">
-              <span>SELECT</span> impact, insights<br />
-              <span>FROM</span> data_and_code<br />
-              <span>WHERE</span> execution = <span>'reliable'</span>;
+            <div class="code-snippet interactive-snippet" id="heroCodeToggle" title="Click to switch snippet">
+              <div class="snippet-header">
+                <span id="snippetLang">SQL • Click to cycle</span>
+                <i class="fas fa-sync-alt"></i>
+              </div>
+              <div id="snippetBody">
+                <span>SELECT</span> impact, insights<br />
+                <span>FROM</span> data_and_code<br />
+                <span>WHERE</span> execution = <span>'reliable'</span>;
+              </div>
             </div>
           </div>
         </div>
