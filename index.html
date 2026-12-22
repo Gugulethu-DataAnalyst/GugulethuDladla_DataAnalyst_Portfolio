@@ -40,7 +40,7 @@
         </div>
         <h1>Hi, I'm <span class="accent-text">Gugulethu.</span><br />I build data &amp; software solutions.</h1>
         <p class="hero-subtitle">
-          Final-year BSc Information Technology student at Richfield Graduate Institute of Technology, specializing in data analytics, database management, and full-stack software development.
+          Final-year BSc Information Technology student at Richfield Graduate Institute of Technology, specializing in data analytics, credit risk modeling, database management, and full-stack software development.
         </p>
         <div class="hero-cta">
           <a href="#projects" class="btn-primary">View My Work</a>
@@ -90,24 +90,23 @@
         <h2>Featured Projects</h2>
         <div class="filter-tabs" id="filterTabs">
           <button class="filter-btn active" data-filter="all">All (5)</button>
-          <button class="filter-btn" data-filter="active">Currently Working On</button>
-          <button class="filter-btn" data-filter="self-dev">Self-Development</button>
-          <button class="filter-btn" data-filter="school">Academic Projects</button>
+          <button class="filter-btn" data-filter="self-dev">Self-Development (3)</button>
+          <button class="filter-btn" data-filter="school">Academic Projects (2)</button>
         </div>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <!-- 1. Currently Working On: LendingClub Credit Risk Analytics Engine -->
-        <article class="project-card" data-category="active">
+        <!-- 1. Completed: LendingClub Credit Risk Analytics Engine -->
+        <article class="project-card" data-category="self-dev">
           <div class="card-top">
-            <span class="tag-badge badge-active">Currently Working On</span>
-            <a href="https://github.com/Gugulethu-DataAnalyst/LendingClub_credit-risk-analytics-engine" target="_blank" rel="noopener" aria-label="GitHub Repo">
+            <span class="tag-badge badge-done"><i class="fas fa-check-circle"></i> Completed • 2026</span>
+            <a href="https://github.com/Gugulethu-DataAnalyst/credit-risk-analytics-engine" target="_blank" rel="noopener" aria-label="GitHub Repo">
               <i class="fab fa-github"></i>
             </a>
           </div>
           <span class="tech-line">Python • Pandas • Scikit-Learn • OptBinning</span>
           <h3>LendingClub Credit Risk Analytics Engine</h3>
-          <p>End-to-end credit risk analytics pipeline analyzing 2.26M+ loan records with feature engineering, WoE binning, and default probability modeling.</p>
+          <p>End-to-end credit scorecard on 1.34M resolved loans achieving 0.7057 ROC-AUC, 0.4115 Gini, and 10x decile default-rate separation (44.07% &rarr; 4.23%).</p>
           <a href="projects/lendingclub-credit-risk.html" class="card-link">
             Explore Case Study <i class="fas fa-arrow-right"></i>
           </a>
@@ -187,7 +186,7 @@
       <div class="skills-grid">
         <div class="skill-box">
           <h4><i class="fas fa-chart-line"></i> Data &amp; Analytics</h4>
-          <p>Python (Pandas, NumPy, Scikit-Learn), SQL, Power BI, Jupyter Notebooks, Feature Engineering &amp; Predictive Modeling</p>
+          <p>Python (Pandas, NumPy, Scikit-Learn, OptBinning), SQL, Power BI, Jupyter Notebooks, WoE/IV Scorecard Modeling</p>
         </div>
         <div class="skill-box">
           <h4><i class="fas fa-code"></i> Software Development</h4>
