@@ -31,14 +31,14 @@
     <section class="case-header">
       <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Projects</a>
       <div class="case-meta">
-        <span class="tag-badge badge-active">Currently Working On • Active Sprint</span>
+        <span class="tag-badge badge-done"><i class="fas fa-check-circle"></i> Completed &bull; Credit Risk Scorecard</span>
       </div>
       <h1>LendingClub Credit Risk Analytics Engine</h1>
       <p class="case-lead">
-        An end-to-end credit risk analytics and predictive modeling pipeline built on the Kaggle LendingClub loan dataset (2.26 million+ records across 161 attributes). The project covers large-scale data cleaning, exploratory analysis, feature engineering, Weight of Evidence (WoE) binning, and default probability modeling to support data-driven lending decisions.
+        An end-to-end credit risk analytics and scorecard modeling pipeline built on the Kaggle LendingClub loan dataset (2.26M+ raw records across 151 attributes). The project spans large-scale data cleaning, leakage-free Weight of Evidence (WoE) optimal binning, multicollinearity diagnostics, and a PDO-scaled Logistic Regression scorecard validated on 337,025 unseen test borrowers.
       </p>
       <div class="case-actions">
-        <a href="https://github.com/Gugulethu-DataAnalyst/LendingClub_credit-risk-analytics-engine" target="_blank" rel="noopener" class="btn-primary">
+        <a href="https://github.com/Gugulethu-DataAnalyst/credit-risk-analytics-engine" target="_blank" rel="noopener" class="btn-primary">
           <i class="fab fa-github"></i> View GitHub Repository
         </a>
       </div>
@@ -48,97 +48,63 @@
       <div class="detail-card">
         <h2><i class="fas fa-bullseye"></i> Project Goals</h2>
         <ul class="detail-list">
-          <li>Clean and streamline 2.26M+ historical loan records and 161 raw features into an analytics-ready schema.</li>
-          <li>Define clear binary target classes separating resolved good loans (Fully Paid) from bad loans (Charged-Off / Default).</li>
-          <li>Engineer borrower stability, debt-to-income, and revolving credit utilization indicators to isolate default drivers.</li>
-          <li>Train and evaluate interpretable credit risk classification models to guide loan underwriting thresholds.</li>
+          <li>Clean and streamline 2.26M+ historical loan records down to an analytics-ready schema focused on resolved outcomes (Fully Paid vs. Charged-Off / Default).</li>
+          <li>Prevent data leakage by fitting OptBinning WoE transformations strictly on the stratified training partition (1,011,074 loans).</li>
+          <li>Eliminate multicollinearity to deliver a clean, auditable, strictly negative-coefficient Logistic Regression model suitable for banking risk committees.</li>
+          <li>Scale model log-odds into a points-based credit scorecard (PDO = 20, Base Score = 600, Odds = 50:1) and simulate underwriting approval cutoffs.</li>
         </ul>
       </div>
 
       <div class="detail-card">
-        <h2><i class="fas fa-trophy"></i> Key Outcomes &amp; Progress</h2>
+        <h2><i class="fas fa-trophy"></i> Key Outcomes &amp; Results</h2>
         <ul class="detail-list">
-          <li>Processed and standardized <strong>1,348,099 resolved loan records</strong>, establishing a baseline portfolio default rate of <strong>19.98%</strong>.</li>
-          <li>Resolved missingness and type inconsistencies across key financial predictors (<code>dti</code>, <code>revol_util</code>, <code>delinq_2yrs</code>, <code>pub_rec</code>, <code>emp_length</code>).</li>
-          <li>Implemented reproducible JupyterLab workflows and Git version control for modular feature engineering and model scoring.</li>
+          <li><strong>Final 7-Feature Clean Model:</strong> Achieved <strong>ROC-AUC 0.7057</strong>, <strong>Gini 0.4115</strong>, and <strong>KS Statistic 0.2987</strong> on 337,025 unseen test loans with 100% negative, monotonic coefficients.</li>
+          <li><strong>Clear Score Separation:</strong> Fully Paid borrowers averaged <strong>535.7 pts</strong> vs. <strong>519.0 pts</strong> for Defaulted borrowers (a <strong>16.7-point separation</strong> on a 20-PDO scale).</li>
+          <li><strong>10x Risk Stratification:</strong> Monotonic drop in actual default rate from <strong>44.07%</strong> (Decile 1) down to <strong>4.23%</strong> (Decile 10).</li>
+          <li><strong>Cutoff Strategy Insights:</strong> At a <strong>520 score cutoff</strong>, lenders approve <strong>69.6%</strong> of applicants while reducing defaults to <strong>13.55%</strong> and avoiding <strong>52.8%</strong> of bad loans.</li>
         </ul>
         <h2 style="margin-top: 1.5rem;"><i class="fas fa-tools"></i> Skills &amp; Stack</h2>
         <div class="skills-pills">
           <span class="skill-pill">Python</span>
           <span class="skill-pill">Pandas &amp; NumPy</span>
           <span class="skill-pill">Scikit-Learn</span>
-          <span class="skill-pill">OptBinning</span>
-          <span class="skill-pill">JupyterLab</span>
+          <span class="skill-pill">OptBinning (WoE / IV)</span>
+          <span class="skill-pill">Logistic Regression</span>
           <span class="skill-pill">Matplotlib &amp; Seaborn</span>
-          <span class="skill-pill">Git</span>
+          <span class="skill-pill">JupyterLab</span>
+          <span class="skill-pill">Git &amp; GitHub</span>
         </div>
       </div>
     </section>
 
-    <!-- Live Sprint Roadmap -->
+    <!-- Completed Engineering Roadmap -->
     <section class="case-block">
-      <h2><i class="fas fa-tasks"></i> Engineering Roadmap &amp; Sprint Status</h2>
-      <p>Current pipeline milestones across data ingestion, statistical binning, and risk scorecard calibration.</p>
+      <h2><i class="fas fa-tasks"></i> Engineering Roadmap &amp; Project Milestones</h2>
+      <p>Completed end-to-end credit risk lifecycle from raw ingestion to executive underwriting strategy.</p>
       <div class="roadmap-grid">
         <div class="roadmap-step done">
           <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
-          <h4>Phase 1: Ingestion &amp; Schema Pruning</h4>
-          <p>Filtered 2.26M+ raw records down to 1,348,099 resolved outcomes and eliminated post-origination data leakage columns.</p>
+          <h4>Phase 1: EDA &amp; Schema Pruning</h4>
+          <p>Streamlined 2.26M+ raw records (151 columns) to 16 core features and 1,348,099 resolved loans (19.98% baseline default rate).</p>
         </div>
         <div class="roadmap-step done">
           <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
-          <h4>Phase 2: EDA &amp; Imputation</h4>
-          <p>Established 19.98% default baseline and standardized bureau indicators (<code>dti</code>, <code>revol_util</code>, <code>emp_length</code>).</p>
+          <h4>Phase 2: Feature Engineering &amp; WoE</h4>
+          <p>Built <code>installment_to_income</code>, ran 75/25 stratified split, and applied train-only OptBinning (IV &ge; 0.02), retaining 12 predictive features.</p>
         </div>
-        <div class="roadmap-step active">
-          <span class="step-status"><i class="fas fa-spinner fa-spin"></i> In Progress</span>
-          <h4>Phase 3: WoE Binning &amp; IV Selection</h4>
-          <p>Applying OptBinning monotonicity constraints and Information Value (IV &gt; 0.10) filtering for scorecard interpretability.</p>
+        <div class="roadmap-step done">
+          <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
+          <h4>Phase 3: Scorecard Modeling &amp; PDO</h4>
+          <p>Resolved multicollinearity to lock in 7 monotonic features (AUC 0.7057, Gini 0.4115, KS 0.2987) and built the PDO-scaled points scorecard.</p>
         </div>
-        <div class="roadmap-step upcoming">
-          <span class="step-status"><i class="far fa-clock"></i> Next Sprint</span>
-          <h4>Phase 4: PD Model &amp; Dashboarding</h4>
-          <p>Logistic Regression / LightGBM calibration, ROC-AUC &amp; KS validation, and Power BI risk grade reporting.</p>
+        <div class="roadmap-step done">
+          <span class="step-status"><i class="fas fa-check-circle"></i> Completed</span>
+          <h4>Phase 4: Risk Insights &amp; Cutoffs</h4>
+          <p>Generated ROC/KS curves, score KDE separation plots, 10-tier decile risk table (44.07% &rarr; 4.23%), and approval cutoff trade-off simulations.</p>
         </div>
       </div>
     </section>
 
     <section class="case-block">
-      <h2><i class="fas fa-code"></i> Code Showcase: Target Engineering &amp; Portfolio Default Segmentation</h2>
-      <p>Python data-wrangling pipeline filtering resolved loan outcomes and computing baseline default risk segmentation.</p>
-      <div class="code-window">
-        <div class="code-window-header">
-          <span>credit_risk_preprocessing.py</span>
-          <button class="copy-code-btn">Copy Code</button>
-        </div>
-        <pre>import pandas as pd
-import numpy as np
-
-# Filter for resolved loan outcomes to define binary default target
-resolved_statuses = ['Fully Paid', 'Charged Off', 'Default']
-df_resolved = df[df['loan_status'].isin(resolved_statuses)].copy()
-
-# Binary target: 1 = Default / Charged-Off, 0 = Fully Paid
-df_resolved['default_flag'] = np.where(
-    df_resolved['loan_status'].isin(['Charged Off', 'Default']), 1, 0
-)
-
-# Impute missing numeric credit bureau attributes using median robustness
-for col in ['dti', 'revol_util', 'delinq_2yrs', 'pub_rec']:
-    df_resolved[col] = df_resolved[col].fillna(df_resolved[col].median())
-
-default_rate = df_resolved['default_flag'].mean() * 100
-print(f"Resolved Records: {len(df_resolved):,} | Portfolio Default Rate: {default_rate:.2f}%")</pre>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>&copy; 2026 Gugulethu Dladla</span>
-    <a href="https://github.com/Gugulethu-DataAnalyst" target="_blank" rel="noopener" class="gh-badge">
-      Hosted on GitHub Pages <i class="fab fa-github"></i>
-    </a>
-  </footer>
-  <script src="../script.js"></script>
-</body>
-</html>
+      <h2><i class="fas fa-code"></i> Code Showcase: PDO Credit Scorecard Scaling</h2>
+      <p>Translating clean Logistic Regression log-odds into a points-based credit scorecard (PDO
